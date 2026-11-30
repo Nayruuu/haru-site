@@ -32,6 +32,15 @@ FILE = {code: href for code, _, href in LANGS}
 # Scripts written without spaces between words: wrapped lines join as they are.
 UNSPACED = {'ja', 'zh-Hans', 'zh-Hant', 'th'}
 CONTACT = 'contact@super-dev.app'
+BASE = 'https://nayruuu.github.io/haru-site/'
+# Store words, kept with the app: the Play short description describes each home page.
+LISTING = json.loads((SITE.parent / 'haru' / 'docs' / 'public-release' / 'listing' / 'play.json').read_text())
+STORE = {'en': 'en-US', 'ko': 'ko-KR', 'fr': 'fr-FR', 'es': 'es-ES', 'ja': 'ja-JP', 'de': 'de-DE', 'it': 'it-IT',
+         'pt': 'pt-BR', 'zh-Hans': 'zh-CN', 'zh-Hant': 'zh-TW', 'nl': 'nl-NL', 'pl': 'pl-PL', 'tr': 'tr-TR',
+         'id': 'id', 'vi': 'vi', 'th': 'th'}
+PLAY = 'https://play.google.com/store/apps/details?id=com.haruapp.haru&hl='
+# The share image of each language is its Play feature graphic (1024 x 500).
+FEATURES = SITE.parent / 'haru' / 'build' / 'store' / 'play'
 
 STYLE = '''
 @font-face { font-family: Haru; src: url("{root}assets/HaruPrototype-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
@@ -76,6 +85,8 @@ p { margin: 0 0 12px; max-width: 65ch; overflow-wrap: anywhere; }
 .tile > span { min-width: 0; flex: 1; }
 .tile strong, .tile span { overflow-wrap: anywhere; }
 .tile::after { content: "›"; margin-left: auto; font-size: 22px; color: var(--soft); }
+.play { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 20px; padding: 14px 20px; border-radius: 18px; background: var(--button); color: var(--button-ink); font: 700 18px/1.3 var(--display); text-decoration: none; }
+.play::before { content: "▶"; font-size: 14px; }
 .mail { display: inline-block; font-weight: 700; user-select: all; padding: 8px 14px; border-radius: 14px; background: var(--chip); }
 :lang(ko) p, :lang(ko) h1 { word-break: keep-all; }
 :lang(th) p, :lang(ja) p, :lang(zh) p { line-break: strict; }
@@ -84,8 +95,24 @@ footer { color: var(--soft); font-size: 13px; padding-block: 0 32px; text-align:
 '''
 
 
-def page(lang, title, body, root, langs=None):
+def page(lang, title, body, root, langs=None, section='', description=None):
     t, own = TEXT[lang], FILE[lang]
+    description = description or f"HARU 하루 — {t['slogan']}"
+    url = BASE + section + ('' if own == 'index.html' else own)
+    alternates = ''.join(
+        f'<link rel="alternate" hreflang="{code}" href="{BASE}{section}{"" if href == "index.html" else href}">\n'
+        for code, _, href in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{BASE}{section}">\n'
+    share = f'''<meta property="og:type" content="website">
+<meta property="og:site_name" content="HARU 하루">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="{html.escape(description)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{BASE}assets/share-{lang}.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:locale" content="{ {'id': 'id_ID', 'vi': 'vi_VN', 'th': 'th_TH'}.get(lang, STORE[lang].replace('-', '_'))}">
+<meta name="twitter:card" content="summary_large_image">
+'''
     switch = ''
     if langs:
         switch = '<nav class="langs" aria-label="Language">' + ''.join(
@@ -97,8 +124,9 @@ def page(lang, title, body, root, langs=None):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{html.escape(title)}</title>
-<meta name="description" content="HARU 하루 — {html.escape(t['slogan'])}">
-<style>{STYLE.replace('{root}', root)}</style>
+<meta name="description" content="{html.escape(description)}">
+<link rel="canonical" href="{url}">
+{alternates}{share}<style>{STYLE.replace('{root}', root)}</style>
 </head>
 <body>
 <div class="wrap">
@@ -142,7 +170,7 @@ def policy(lang):
 for code, name, href in LANGS:
     title, body = policy(code)
     langs = [(c, n, h) for c, n, h in LANGS]
-    (SITE / 'privacy' / href).write_text(page(code, title, body, '../', langs))
+    (SITE / 'privacy' / href).write_text(page(code, f'{title} · HARU', body, '../', langs, 'privacy/'))
 
 for code, _, href in LANGS:
     t = TEXT[code]
@@ -152,12 +180,14 @@ for code, _, href in LANGS:
 <p class="updated">{e['slogan']}</p>
 </div><img src="assets/cat.webp" alt="{e['catAlt']}" width="104" height="104"></div>
 <p>{e['homeIntro']}</p>
+<a class="play" href="{PLAY}{STORE[code].replace('-', '_') if code.startswith('zh') or code == 'pt' else code}">{e['playButton']}</a>
 <div class="links">
 <a class="tile" href="privacy/{href}"><span><strong>{e['privacyTile']}</strong><span>{e['privacyTileHint']}</span></span></a>
 <a class="tile" href="support/{href}"><span><strong>{e['supportTile']}</strong><span>{e['supportTileHint']}</span></span></a>
 <a class="tile" href="sources/{href}"><span><strong>{e['sourcesTile']}</strong><span>{e['sourcesTileHint']}</span></span></a>
 </div>'''
-    (SITE / href).write_text(page(code, 'HARU 하루', home, '', LANGS))
+    (SITE / href).write_text(page(code, f"HARU 하루 – {t['seoTitle']}", home, '', LANGS, '', LISTING[STORE[code]]['short']))
+    (SITE / 'assets' / f'share-{code}.png').write_bytes((FEATURES / STORE[code] / 'feature.png').read_bytes())
 
     support = f'''<h1>{e['supportTitle']}</h1>
 <p class="updated">HARU · Super-dev</p>
@@ -165,7 +195,7 @@ for code, _, href in LANGS:
 <p><span class="mail">{CONTACT}</span></p>
 <h2>{e['supportDataTitle']}</h2>
 <p>{e['supportDataBody']}</p>'''
-    (SITE / 'support' / href).write_text(page(code, f"{t['supportTitle']} · HARU", support, '../', LANGS))
+    (SITE / 'support' / href).write_text(page(code, f"{t['supportTitle']} · HARU", support, '../', LANGS, 'support/'))
 
 # The source code HARU's FFmpeg libraries are built from (LGPL 3.0). The
 # archives sit beside the page; SHA256SUMS lists their fingerprints.
@@ -213,5 +243,16 @@ for code, _, href in LANGS:
 <h2>{e['sourcesOfferTitle']}</h2>
 <p>{offer}</p>
 <p>{e['sourcesTrademark']}</p>'''
-    (SITE / 'sources' / href).write_text(page(code, f"{t['sourcesTitle']} · HARU", sources, '../', LANGS))
+    (SITE / 'sources' / href).write_text(page(code, f"{t['sourcesTitle']} · HARU", sources, '../', LANGS, 'sources/'))
+
+# Every page with its fifteen translations, for search engines.
+entries = []
+for section in ['', 'privacy/', 'support/', 'sources/']:
+    for _, _, href in LANGS:
+        links = ''.join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{BASE}{section}{"" if h == "index.html" else h}"/>'
+                        for c, _, h in LANGS)
+        entries.append(f'<url><loc>{BASE}{section}{"" if href == "index.html" else href}</loc>{links}</url>')
+(SITE / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+    + '\n'.join(entries) + '\n</urlset>\n')
 print('built')

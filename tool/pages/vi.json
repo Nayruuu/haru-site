@@ -27,5 +27,7 @@
   "sourcesOfferTitle": "Đề nghị bằng văn bản",
   "sourcesOfferBody": "Trong ít nhất ba năm sau phiên bản HARU cuối cùng có chứa các thư viện này, chúng tôi sẽ gửi mã nguồn này cho bất kỳ ai yêu cầu, với chi phí không vượt quá chi phí gửi. Hãy viết tới {mail}.",
   "sourcesLegalNote": "Bản dịch này chỉ nhằm mục đích thuận tiện; phiên bản tiếng Anh của trang này và các văn bản giấy phép là bản tham chiếu.",
-  "sourcesTrademark": "FFmpeg là nhãn hiệu của Fabrice Bellard, người khởi xướng dự án FFmpeg. Bản quyền: các nhà phát triển FFmpeg, Taner Sener và những người đóng góp cho FFmpegKit, Google LLC."
+  "sourcesTrademark": "FFmpeg là nhãn hiệu của Fabrice Bellard, người khởi xướng dự án FFmpeg. Bản quyền: các nhà phát triển FFmpeg, Taner Sener và những người đóng góp cho FFmpegKit, Google LLC.",
+  "seoTitle": "Chỉnh sửa video cho Shorts, Reels và vlog",
+  "playButton": "Tải trên Google Play"
 }

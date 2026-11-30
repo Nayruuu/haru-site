@@ -27,5 +27,7 @@
   "sourcesOfferTitle": "Pisemna oferta",
   "sourcesOfferBody": "Przez co najmniej trzy lata od ostatniej wersji HARU zawierającej te biblioteki wyślemy ten kod źródłowy każdemu, kto o to poprosi, za kwotę nie wyższą niż koszt wysyłki. Prosimy pisać na adres {mail}.",
   "sourcesLegalNote": "To tłumaczenie ma charakter pomocniczy; wiążąca jest angielska wersja tej strony oraz teksty licencji.",
-  "sourcesTrademark": "FFmpeg jest znakiem towarowym, którego właścicielem jest Fabrice Bellard, twórca projektu FFmpeg. Copyright: programiści FFmpeg, Taner Sener i współtwórcy FFmpegKit, Google LLC."
+  "sourcesTrademark": "FFmpeg jest znakiem towarowym, którego właścicielem jest Fabrice Bellard, twórca projektu FFmpeg. Copyright: programiści FFmpeg, Taner Sener i współtwórcy FFmpegKit, Google LLC.",
+  "seoTitle": "Edytor wideo do Shorts, Reels i vlogów",
+  "playButton": "Pobierz z Google Play"
 }

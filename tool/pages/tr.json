@@ -27,5 +27,7 @@
   "sourcesOfferTitle": "Yazılı teklif",
   "sourcesOfferBody": "Bu kitaplıkları içeren son HARU sürümünden sonra en az üç yıl boyunca, isteyen herkese bu kaynak kodunu, gönderim maliyetini aşmayan bir ücretle göndereceğiz. {mail} adresine yazın.",
   "sourcesLegalNote": "Bu çeviri kolaylık sağlamak içindir; esas alınan metinler bu sayfanın İngilizce sürümü ve lisans metinleridir.",
-  "sourcesTrademark": "FFmpeg, FFmpeg projesinin yaratıcısı Fabrice Bellard’ın ticari markasıdır. Telif hakkı: FFmpeg geliştiricileri, Taner Sener ve FFmpegKit katkıda bulunanları, Google LLC."
+  "sourcesTrademark": "FFmpeg, FFmpeg projesinin yaratıcısı Fabrice Bellard’ın ticari markasıdır. Telif hakkı: FFmpeg geliştiricileri, Taner Sener ve FFmpegKit katkıda bulunanları, Google LLC.",
+  "seoTitle": "Shorts, Reels ve vlog için video düzenleme",
+  "playButton": "Google Play'den indirin"
 }

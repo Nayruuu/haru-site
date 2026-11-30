@@ -27,5 +27,7 @@
   "sourcesOfferTitle": "ข้อเสนอเป็นลายลักษณ์อักษร",
   "sourcesOfferBody": "เป็นเวลาอย่างน้อยสามปีหลังจาก HARU เวอร์ชันสุดท้ายที่มีไลบรารีเหล่านี้ เราจะส่งซอร์สโค้ดนี้ให้แก่ทุกคนที่ขอ โดยคิดค่าใช้จ่ายไม่เกินค่าส่ง โปรดเขียนถึง {mail}",
   "sourcesLegalNote": "คำแปลนี้จัดทำขึ้นเพื่อความสะดวก ฉบับภาษาอังกฤษของหน้านี้และข้อความสัญญาอนุญาตถือเป็นฉบับอ้างอิง",
-  "sourcesTrademark": "FFmpeg เป็นเครื่องหมายการค้าของ Fabrice Bellard ผู้ริเริ่มโครงการ FFmpeg ลิขสิทธิ์: นักพัฒนา FFmpeg, Taner Sener และผู้ร่วมพัฒนา FFmpegKit, Google LLC"
+  "sourcesTrademark": "FFmpeg เป็นเครื่องหมายการค้าของ Fabrice Bellard ผู้ริเริ่มโครงการ FFmpeg ลิขสิทธิ์: นักพัฒนา FFmpeg, Taner Sener และผู้ร่วมพัฒนา FFmpegKit, Google LLC",
+  "seoTitle": "ตัดต่อวิดีโอสำหรับ Shorts, Reels และวล็อก",
+  "playButton": "ดาวน์โหลดจาก Google Play"
 }

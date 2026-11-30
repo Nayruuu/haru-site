@@ -27,5 +27,7 @@
   "sourcesOfferTitle": "Offre écrite",
   "sourcesOfferBody": "Pendant au moins trois ans après la dernière version de HARU qui contient ces bibliothèques, nous enverrons ce code source à toute personne qui le demande, pour un prix ne dépassant pas le coût de l'envoi. Écrivez à {mail}.",
   "sourcesLegalNote": "Cette traduction est fournie pour plus de commodité ; la version anglaise de cette page et les textes de licence font foi.",
-  "sourcesTrademark": "FFmpeg est une marque de Fabrice Bellard, à l'origine du projet FFmpeg. Copyright : les développeurs de FFmpeg, Taner Sener et les contributeurs de FFmpegKit, Google LLC."
+  "sourcesTrademark": "FFmpeg est une marque de Fabrice Bellard, à l'origine du projet FFmpeg. Copyright : les développeurs de FFmpeg, Taner Sener et les contributeurs de FFmpegKit, Google LLC.",
+  "seoTitle": "Montage vidéo pour Shorts, Reels et vlogs",
+  "playButton": "Disponible sur Google Play"
 }

@@ -27,5 +27,7 @@
   "sourcesOfferTitle": "書面要約",
   "sourcesOfferBody": "在包含這些函式庫的最後一個 HARU 版本之後至少三年內，我們會將此原始碼寄送給任何提出要求的人，費用不超過寄送成本。請寫信至 {mail}。",
   "sourcesLegalNote": "本翻譯僅為方便閱讀而提供；以本頁面的英文版及授權條款文字為準。",
-  "sourcesTrademark": "FFmpeg 是 FFmpeg 專案創始人 Fabrice Bellard 的商標。著作權：FFmpeg 開發者、Taner Sener 與 FFmpegKit 貢獻者、Google LLC。"
+  "sourcesTrademark": "FFmpeg 是 FFmpeg 專案創始人 Fabrice Bellard 的商標。著作權：FFmpeg 開發者、Taner Sener 與 FFmpegKit 貢獻者、Google LLC。",
+  "seoTitle": "短影音剪輯：Shorts、Reels 和 Vlog",
+  "playButton": "在 Google Play 下載"
 }

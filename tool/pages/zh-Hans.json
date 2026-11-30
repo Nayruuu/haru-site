@@ -27,5 +27,7 @@
   "sourcesOfferTitle": "书面要约",
   "sourcesOfferBody": "在包含这些库的最后一个 HARU 版本之后至少三年内，我们会将此源代码发送给任何提出请求的人，收费不超过寄送成本。请写信至 {mail}。",
   "sourcesLegalNote": "本译文仅为方便阅读而提供；以本页面的英文版和许可文本为准。",
-  "sourcesTrademark": "FFmpeg 是 FFmpeg 项目创始人 Fabrice Bellard 的商标。版权所有：FFmpeg 开发者、Taner Sener 及 FFmpegKit 贡献者、Google LLC。"
+  "sourcesTrademark": "FFmpeg 是 FFmpeg 项目创始人 Fabrice Bellard 的商标。版权所有：FFmpeg 开发者、Taner Sener 及 FFmpegKit 贡献者、Google LLC。",
+  "seoTitle": "短视频剪辑：Shorts、Reels 和 Vlog",
+  "playButton": "在 Google Play 下载"
 }
