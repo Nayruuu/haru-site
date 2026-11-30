@@ -126,6 +126,7 @@ def page(lang, title, body, root, langs=None, section='', description=None):
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(description)}">
 <link rel="canonical" href="{url}">
+<meta name="google-site-verification" content="om-lWxIMwGTKdwYJwBbRm8CPKG_dHnEhIaxqKYsjNe8">
 {alternates}{share}<style>{STYLE.replace('{root}', root)}</style>
 </head>
 <body>
